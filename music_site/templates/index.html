@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ru">
+    <head>
+        <meta charset="UTF-8">
+        <title>Музыка и Аудиокниги</title>
+    </head>
+    <body>
+
+<h2>Загрузка  музыки и аудиокниги</h2>
+
+<form action="/upload" method="post"
+enctype="multipart/form-data">
+    <input type="file" name="file" accept="audio/*"required>
+    <button type="submit">Загрузить</button></form>
+
+    <hr>
+
+    <h2>Список файлов</h2>
+
+    {% if files %}
+
+        <ul>
+            {% for file in files %}
+                <li> 
+                    <b>{{ file}}</b><br>
+
+                    <audio controls>
+                        <source src="/download/ 
+{{ file }}">
+                Ваш браузер не подерживает аудио 
+                    </audio>
+
+                    <br>
+                    <a href="/download/
+{{ file }}">Скачать</a>
+            </li>
+    {% endfor %}
+        </ul>
+        {% else %}
+        <p>Файлов пока нет</p>
+        {% endif % }
+
+    </body>
+</html>

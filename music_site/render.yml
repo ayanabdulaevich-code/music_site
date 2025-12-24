@@ -1,0 +1,7 @@
+services:
+- type: web
+  name: music-site
+  env: python
+  buildCommand: pip insall -r requirments.txt
+  startCommand: python app.python
+  
